@@ -66,7 +66,7 @@ vendor/bin/pint --test
 
 Para ejecutar todas las pruebas, incluida la agenda, usa una base MySQL exclusiva llamada `memento_test`. Nunca apuntes las pruebas a la base que contiene tus datos reales.
 
-El flujo CI del repositorio ejecuta la suite sobre MySQL 8 para verificar los procedimientos almacenados y las rutas de integración.
+El workflow de CI está configurado para ejecutar la suite sobre MySQL 8 y verificar los procedimientos almacenados y las rutas de integración.
 
 ## Estructura principal
 - `app/Http/Controllers/`: controladores HTTP.

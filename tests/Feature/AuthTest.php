@@ -10,6 +10,11 @@ class AuthTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_la_identidad_visual_muestra_el_nombre_memento(): void
+    {
+        $this->get('/login')->assertOk()->assertSee('Memento')->assertDontSee('Ritmo');
+    }
+
     public function test_las_pantallas_de_acceso_cargan(): void
     {
         foreach (['/login', '/registro', '/olvide-contrasena'] as $ruta) {

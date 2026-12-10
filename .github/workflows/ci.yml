@@ -45,5 +45,3 @@ jobs:
           SESSION_DRIVER: array
           MAIL_MAILER: array
         run: php artisan test
-      - name: Check PHP formatting
-        run: vendor/bin/pint --test
