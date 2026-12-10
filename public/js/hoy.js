@@ -1,7 +1,7 @@
 /* hoy.js · pantalla "Mi día": pide un resumen al servidor y lo dibuja */
 (() => {
   'use strict';
-  const { api, cfg, esc, recordar, filaHtml, vacioHtml, actualizarContadores, hora } = window.Memento;
+  const { api, cfg, esc, recordar, filaHtml, vacioHtml, actualizarContadores, hora } = window.MEMENTO;
 
   const listaHoy = document.getElementById('lista-hoy');
   const listaTareas = document.getElementById('lista-tareas');

@@ -1,7 +1,7 @@
 /* ajustes.js · perfil, tema de color y avisos del navegador */
 (() => {
   'use strict';
-  const { api, cfg, avisar, aplicarTema } = window.Memento;
+  const { api, cfg, avisar, aplicarTema } = window.MEMENTO;
 
   /* ----- Perfil ----- */
   const formPerfil = document.getElementById('form-perfil');

@@ -1,7 +1,7 @@
 /* tareas.js · tabla de tareas con DataTables (jQuery solo lo pide esta librería) */
 (() => {
   'use strict';
-  const { api, cfg, esc, recordar, avisar, actualizarContadores, fechaCorta, hora, botonesFila, casillaTarea, etiquetaPrioridad } = window.Memento;
+  const { api, cfg, esc, recordar, avisar, actualizarContadores, fechaCorta, hora, botonesFila, casillaTarea, etiquetaPrioridad } = window.MEMENTO;
 
   let filtro = 'all'; // 'all' | 'open' | 'done'
 

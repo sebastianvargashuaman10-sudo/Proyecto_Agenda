@@ -5,7 +5,7 @@
     $inicial = mb_strtoupper(mb_substr($usuario->name, 0, 1)) ?: 'M';
     $fechaHoy = \Illuminate\Support\Str::ucfirst(\Carbon\Carbon::now($usuario->timezone)->locale('es')->translatedFormat('l, j \d\e F \d\e Y'));
 
-    // Datos que el JavaScript necesita (se leen desde window.Memento)
+    // Datos que el JavaScript necesita (se leen desde window.MEMENTO)
     $configuracion = [
         'csrf'       => csrf_token(),
         'timezone'   => $usuario->timezone,
@@ -111,7 +111,7 @@
 
 @include('partials.modal-item')
 
-<script>window.Memento = @json($configuracion);</script>
+<script>window.MEMENTO = @json($configuracion);</script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/simple-notify@1.0.6/dist/simple-notify.min.js"></script>

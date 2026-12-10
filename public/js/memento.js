@@ -7,14 +7,14 @@
      3. Cómo se dibuja una fila de la agenda
      4. Ventana para crear / editar (modal) y botones de editar, eliminar, completar
      5. Campana de avisos y notificaciones del navegador
-   Todo se expone en window.Memento para que lo usen hoy.js, calendario.js, etc.
+   Todo se expone en window.MEMENTO para que lo usen hoy.js, calendario.js, etc.
    Ojo con las fechas: se guardan "tal cual" (hora de pared) en formato
    "2026-12-05T14:30", que JavaScript interpreta como hora local.
    ===================================================================== */
 (() => {
   'use strict';
 
-  const cfg = window.Memento; // datos que Laravel dejó en la página (layouts/app.blade.php)
+  const cfg = window.MEMENTO; // datos que Laravel dejó en la página (layouts/app.blade.php)
 
   /* ---------- 1. Avisos (Simple Notify) y peticiones ---------- */
   // Región invisible para lectores de pantalla: repite cada aviso en voz alta
@@ -286,8 +286,8 @@
   // Horario sugerido para un evento nuevo: el día elegido en el calendario (9:00) o la próxima hora en punto
   function horarioPorDefecto() {
     const inicio = new Date(ahoraInput());
-    if (window.Memento.diaSeleccionado) {
-      const dia = fechaDesdeClave(window.Memento.diaSeleccionado);
+    if (window.MEMENTO.diaSeleccionado) {
+      const dia = fechaDesdeClave(window.MEMENTO.diaSeleccionado);
       inicio.setFullYear(dia.getFullYear(), dia.getMonth(), dia.getDate());
       inicio.setHours(9, 0, 0, 0);
     } else {
@@ -522,7 +522,7 @@
     html.dataset.bsTheme = tema === 'dark' ? 'dark' : 'light';
   }
 
-  window.Memento = {
+  window.MEMENTO = {
     cfg, api, avisar, esc, cache, recordar,
     claveFecha, fechaDesdeClave, hoyClave, ahoraInput, hora, fechaCorta, fechaLarga,
     filaHtml, vacioHtml, botonesFila, casillaTarea, etiquetaPrioridad,
