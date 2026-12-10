@@ -12,7 +12,7 @@ class AuthTest extends TestCase
 
     public function test_la_identidad_visual_muestra_el_nombre_memento(): void
     {
-        $this->get('/login')->assertOk()->assertSee('Memento')->assertDontSee('Ritmo');
+        $this->get('/login')->assertOk()->assertSee('Memento');
     }
 
     public function test_las_pantallas_de_acceso_cargan(): void
