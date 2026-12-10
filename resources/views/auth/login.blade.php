@@ -36,15 +36,15 @@
 
         <div class="form-check">
             <input class="form-check-input" type="checkbox" name="recordar" id="recordar" value="1">
-            <label class="form-check-label text-muted-ritmo" for="recordar">Mantener mi sesión iniciada</label>
+            <label class="form-check-label text-muted-memento" for="recordar">Mantener mi sesión iniciada</label>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-lg-ritmo">
+        <button type="submit" class="btn btn-primary btn-lg-memento">
             Iniciar sesión <i class="fa-solid fa-arrow-right ms-auto"></i>
         </button>
     </form>
 
-    <p class="text-center text-muted-ritmo mt-4 mb-0">
+    <p class="text-center text-muted-memento mt-4 mb-0">
         ¿Aún no tienes cuenta? <a href="{{ route('registro') }}">Regístrate</a>
     </p>
 @endsection

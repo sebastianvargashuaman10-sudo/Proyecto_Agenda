@@ -2,15 +2,15 @@
     $usuario = auth()->user();
     $tema = $usuario->theme;
     $contadores = \Illuminate\Support\Facades\DB::select('CALL sp_agenda_contadores(?)', [$usuario->id])[0];
-    $inicial = mb_strtoupper(mb_substr($usuario->name, 0, 1)) ?: 'R';
+    $inicial = mb_strtoupper(mb_substr($usuario->name, 0, 1)) ?: 'M';
     $fechaHoy = \Illuminate\Support\Str::ucfirst(\Carbon\Carbon::now($usuario->timezone)->locale('es')->translatedFormat('l, j \d\e F \d\e Y'));
 
-    // Datos que el JavaScript necesita (se leen desde window.RITMO)
+    // Datos que el JavaScript necesita (se leen desde window.Memento)
     $configuracion = [
         'csrf'       => csrf_token(),
         'timezone'   => $usuario->timezone,
         'avisos'     => (bool) $usuario->avisos_navegador,
-        'categorias' => config('ritmo.categorias'),
+        'categorias' => config('memento.categorias'),
         'rutas'      => [
             'login'          => route('login'),
             'agenda'         => url('/api/agenda'),
@@ -29,14 +29,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>@yield('titulo') · Ritmo</title>
+    <title>@yield('titulo') · Memento</title>
     <meta name="description" content="Organiza tu día, tus tareas y tus eventos en una agenda personal segura y sencilla.">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/simple-notify@1.0.6/dist/simple-notify.css" rel="stylesheet">
     @stack('estilos')
-    <link href="{{ asset('css/ritmo.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/memento.css') }}" rel="stylesheet">
 </head>
 <body>
 <div class="app">
@@ -62,7 +62,7 @@
 
             {{-- Campana de avisos --}}
             <div class="dropdown">
-                <button type="button" class="btn btn-outline-ritmo btn-icono position-relative" id="campana-boton"
+                <button type="button" class="btn btn-outline-memento btn-icono position-relative" id="campana-boton"
                         data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notificaciones">
                     <i class="fa-regular fa-bell"></i>
                     <span class="campana-contador" id="campana-contador" hidden>0</span>
@@ -71,14 +71,14 @@
                     <div class="d-flex justify-content-between align-items-start gap-3">
                         <div>
                             <p class="fw-semibold mb-0">Próximos avisos</p>
-                            <p class="small text-muted-ritmo mb-0">Recordatorios para las próximas 24 horas</p>
+                            <p class="small text-muted-memento mb-0">Recordatorios para las próximas 24 horas</p>
                         </div>
                         <button type="button" class="btn btn-ghost btn-icono" id="campana-cerrar" aria-label="Cerrar notificaciones">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>
                     <div id="campana-lista" class="campana-lista"></div>
-                    <p class="small text-muted-ritmo border-top pt-2 mb-0">Los avisos del navegador funcionan mientras Ritmo está abierto.</p>
+                    <p class="small text-muted-memento border-top pt-2 mb-0">Los avisos del navegador funcionan mientras Memento está abierto.</p>
                 </div>
             </div>
 
@@ -111,11 +111,11 @@
 
 @include('partials.modal-item')
 
-<script>window.RITMO = @json($configuracion);</script>
+<script>window.Memento = @json($configuracion);</script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/simple-notify@1.0.6/dist/simple-notify.min.js"></script>
-<script src="{{ asset('js/ritmo.js') }}"></script>
+<script src="{{ asset('js/memento.js') }}"></script>
 @stack('scripts')
 </body>
 </html>

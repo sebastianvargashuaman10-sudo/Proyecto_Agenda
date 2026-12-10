@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 
 /**
  * Crea un usuario de demostración con datos de ejemplo alrededor de HOY.
- *   Correo:      demo@ritmo.test
+ *   Correo:      demo@memento.test
  *   Contraseña:  Demo12345
  * Se puede ejecutar varias veces: reinicia los datos de ese usuario.
  */
@@ -16,8 +16,12 @@ class AgendaDemoSeeder extends Seeder
 {
     public function run(): void
     {
+        if (! app()->environment(['local', 'testing']) && ! config('app.demo_seed_enabled')) {
+            return;
+        }
+
         $usuario = User::updateOrCreate(
-            ['email' => 'demo@ritmo.test'],
+            ['email' => 'demo@memento.test'],
             ['name' => 'Usuario Demo', 'password' => 'Demo12345', 'timezone' => 'America/Lima', 'theme' => 'light']
         );
 

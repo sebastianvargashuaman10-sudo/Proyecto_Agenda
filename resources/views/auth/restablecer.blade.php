@@ -32,7 +32,7 @@
                    autocomplete="new-password" placeholder="Escríbela de nuevo" required>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-lg-ritmo">
+        <button type="submit" class="btn btn-primary btn-lg-memento">
             Guardar contraseña <i class="fa-solid fa-arrow-right ms-auto"></i>
         </button>
     </form>

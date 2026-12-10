@@ -1,7 +1,7 @@
 /* hoy.js · pantalla "Mi día": pide un resumen al servidor y lo dibuja */
 (() => {
   'use strict';
-  const { api, cfg, esc, recordar, filaHtml, vacioHtml, actualizarContadores, hora } = window.Ritmo;
+  const { api, cfg, esc, recordar, filaHtml, vacioHtml, actualizarContadores, hora } = window.Memento;
 
   const listaHoy = document.getElementById('lista-hoy');
   const listaTareas = document.getElementById('lista-tareas');
@@ -27,19 +27,19 @@
 
       listaTareas.innerHTML = datos.tareas.length
         ? datos.tareas.map((item) => filaHtml(item, { mostrarFecha: true })).join('')
-        : '<p class="small text-muted-ritmo py-4 mb-0">No tienes tareas pendientes.</p>';
+        : '<p class="small text-muted-memento py-4 mb-0">No tienes tareas pendientes.</p>';
 
       actualizarContadores(datos.contadores);
     } catch (error) {
       listaHoy.innerHTML = `
         <div class="vacio">
           <p class="mb-3">${esc(error.message)}</p>
-          <button type="button" class="btn btn-outline-ritmo" id="reintentar">Intentar de nuevo</button>
+          <button type="button" class="btn btn-outline-memento" id="reintentar">Intentar de nuevo</button>
         </div>`;
       document.getElementById('reintentar').addEventListener('click', cargar);
     }
   }
 
-  document.addEventListener('ritmo:cambio', cargar);
+  document.addEventListener('memento:cambio', cargar);
   cargar();
 })();

@@ -2,7 +2,7 @@
 
 /*
  * Opciones propias de la agenda. Se usan en las vistas (selects),
- * en la validación (Rule::in) y en el JavaScript (window.RITMO).
+ * en la validación (Rule::in) y en el JavaScript (window.MEMENTO).
  * Si quieres agregar una categoría nueva, solo se agrega aquí.
  */
 return [

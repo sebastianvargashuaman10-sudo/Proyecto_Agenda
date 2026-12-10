@@ -3,12 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('titulo') · Ritmo</title>
+    <title>@yield('titulo') · Memento</title>
     <meta name="description" content="Organiza tu día, tus tareas y tus eventos en una agenda personal segura y sencilla.">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
-    <link href="{{ asset('css/ritmo.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/memento.css') }}" rel="stylesheet">
 </head>
 <body class="pagina-auth">
 <main class="auth-grid">
@@ -17,7 +17,7 @@
     <aside class="auth-showcase d-none d-lg-flex">
         <div class="auth-marca">
             <span class="marca-icono marca-icono-grande"><i class="fa-solid fa-calendar-days"></i></span>
-            <span class="marca-nombre">Ritmo</span>
+            <span class="marca-nombre">Memento</span>
         </div>
 
         <div class="auth-mensaje">
@@ -44,13 +44,13 @@
         <div class="auth-caja">
             <div class="auth-marca-movil d-lg-none">
                 <span class="marca-icono marca-icono-primario"><i class="fa-solid fa-calendar-days"></i></span>
-                <span class="marca-nombre">Ritmo</span>
+                <span class="marca-nombre">Memento</span>
             </div>
 
             <div class="mb-4">
                 <p class="etiqueta-seccion mb-2">Tu agenda, contigo</p>
                 <h2 class="auth-titulo">@yield('encabezado')</h2>
-                <p class="text-muted-ritmo mb-0">@yield('subtitulo')</p>
+                <p class="text-muted-memento mb-0">@yield('subtitulo')</p>
             </div>
 
             @if (session('estado'))

@@ -1,7 +1,7 @@
 /* tareas.js · tabla de tareas con DataTables (jQuery solo lo pide esta librería) */
 (() => {
   'use strict';
-  const { api, cfg, esc, recordar, avisar, actualizarContadores, fechaCorta, hora, botonesFila, casillaTarea, etiquetaPrioridad } = window.Ritmo;
+  const { api, cfg, esc, recordar, avisar, actualizarContadores, fechaCorta, hora, botonesFila, casillaTarea, etiquetaPrioridad } = window.Memento;
 
   let filtro = 'all'; // 'all' | 'open' | 'done'
 
@@ -46,14 +46,14 @@
         data: 'prioridad', className: 'd-none d-sm-table-cell',
         render: (dato, tipo) => {
           if (tipo === 'sort') return ORDEN_PRIORIDAD[dato];
-          return tipo === 'display' ? etiquetaPrioridad(dato) || '<span class="text-muted-ritmo small">Normal</span>' : dato;
+          return tipo === 'display' ? etiquetaPrioridad(dato) || '<span class="text-muted-memento small">Normal</span>' : dato;
         },
       },
       { // Fecha límite
         data: 'vence_en', className: 'd-none d-sm-table-cell',
         render: (dato, tipo) => {
           if (tipo === 'sort') return dato || '9999';
-          return tipo === 'display' ? (dato ? `${esc(fechaCorta(dato))} · ${esc(hora(dato))}` : '<span class="text-muted-ritmo">Sin fecha</span>') : dato || '';
+          return tipo === 'display' ? (dato ? `${esc(fechaCorta(dato))} · ${esc(hora(dato))}` : '<span class="text-muted-memento">Sin fecha</span>') : dato || '';
         },
       },
       { // Editar / eliminar
@@ -109,6 +109,6 @@
   document.getElementById('form-buscar').addEventListener('submit', (evento) => evento.preventDefault());
   if (cfg.buscarInicial) buscar(cfg.buscarInicial);
 
-  document.addEventListener('ritmo:cambio', cargar);
+  document.addEventListener('memento:cambio', cargar);
   cargar();
 })();

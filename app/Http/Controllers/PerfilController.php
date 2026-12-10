@@ -13,7 +13,7 @@ class PerfilController extends Controller
     {
         $datos = $request->validate([
             'name'     => ['required', 'string', 'max:80'],
-            'timezone' => ['required', Rule::in(array_keys(config('ritmo.zonas_horarias')))],
+            'timezone' => ['required', Rule::in(array_keys(config('memento.zonas_horarias')))],
         ], [
             'name.required' => 'Escribe tu nombre visible.',
         ]);
@@ -26,7 +26,7 @@ class PerfilController extends Controller
     public function tema(Request $request): JsonResponse
     {
         $datos = $request->validate([
-            'theme' => ['required', Rule::in(array_keys(config('ritmo.temas')))],
+            'theme' => ['required', Rule::in(array_keys(config('memento.temas')))],
         ]);
 
         $request->user()->update($datos);

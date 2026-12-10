@@ -1,66 +1,110 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Memento — Agenda personal
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Memento es una agenda personal desarrollada con Laravel 12, PHP 8.2+ y MySQL/MariaDB. Permite organizar tareas y eventos, consultar el día, navegar por calendario, administrar preferencias y autenticarse con correo o Google OAuth.
 
-## About Laravel
+## Requisitos
+- PHP 8.2+ y extensiones habituales de Laravel, especialmente pdo_mysql, mbstring, openssl, xml y fileinfo.
+- Composer 2.
+- XAMPP con Apache y MySQL/MariaDB.
+- Node.js/npm solo si vas a compilar los recursos Vite auxiliares.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Instalación en XAMPP (Windows)
+1. Copia el repositorio en C:\\xampp\\htdocs\\memento.
+2. En phpMyAdmin crea la base de datos `memento` con cotejamiento `utf8mb4_unicode_ci`.
+3. Abre PowerShell en la carpeta del proyecto y ejecuta:
+```powershell
+composer install
+Copy-Item .env.example .env
+php artisan key:generate
+```
+4. Configura `.env`: APP_URL=http://localhost:8000 y los parámetros DB_* de tu MySQL local.
+5. Ejecuta `php artisan migrate --seed`.
+6. Inicia `php artisan serve` y abre http://localhost:8000.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+El seeder crea una cuenta de demostración en local/testing: `demo@memento.test` / `Demo12345`. Incluye tareas y eventos para recorrer la interfaz. No uses esa contraseña en producción. El seeder no borra ni crea datos demo en producción salvo que habilites explícitamente APP_DEMO_SEED_ENABLED=true.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Si utilizas Apache directamente, configura el DocumentRoot en la carpeta `public/`; nunca expongas la raíz del repositorio.
 
-## Learning Laravel
+## Google OAuth (Google Cloud)
+1. Crea un proyecto en Google Cloud Console y configura la pantalla de consentimiento OAuth.
+2. Mientras la app esté en modo de prueba, agrega tu cuenta como usuario de prueba.
+3. Crea credenciales OAuth 2.0 de tipo Aplicación web.
+4. Agrega esta URI autorizada de redireccionamiento: `http://localhost:8000/auth/google/callback`.
+5. Coloca las credenciales en tu `.env` local:
+```dotenv
+GOOGLE_CLIENT_ID=tu-client-id
+GOOGLE_CLIENT_SECRET=tu-client-secret
+GOOGLE_REDIRECT_URI="${APP_URL}/auth/google/callback"
+```
+6. Ejecuta `php artisan config:clear` y reinicia el servidor.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+El login con Google utiliza OAuth mediante Laravel Socialite; no requiere descargar una clave JSON de cuenta de servicio. Nunca publiques el secreto OAuth ni tu archivo `.env`. Para producción registra también la URL HTTPS real en Google Cloud.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Correo y recuperación de contraseña
+Por defecto `MAIL_MAILER=log`: los mensajes se escriben en `storage/logs/laravel.log`, útil para probar recuperación sin enviar correo real.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Para Gmail SMTP, activa la verificación en dos pasos, genera una contraseña de aplicación y configura localmente:
+```dotenv
+MAIL_MAILER=smtp
+MAIL_SCHEME=
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=tu-cuenta@gmail.com
+MAIL_PASSWORD=tu-contrasena-de-aplicacion
+MAIL_FROM_ADDRESS=tu-cuenta@gmail.com
+MAIL_FROM_NAME="${APP_NAME}"
+```
+Después ejecuta `php artisan config:clear`. No uses tu contraseña normal de Gmail ni guardes credenciales en Git.
 
-## Laravel Sponsors
+## Pruebas y aislamiento
+La configuración predeterminada de PHPUnit usa SQLite en memoria para que `RefreshDatabase` no afecte tu base de trabajo. Las pruebas que llaman procedimientos almacenados se omiten en SQLite y requieren MySQL/MariaDB.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```powershell
+php artisan test
+vendor/bin/pint --test
+```
 
-### Premium Partners
+Para ejecutar todas las pruebas, incluida la agenda, usa una base MySQL exclusiva llamada `memento_test`. Nunca apuntes las pruebas a la base que contiene tus datos reales.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+El flujo CI del repositorio ejecuta la suite sobre MySQL 8 para verificar los procedimientos almacenados y las rutas de integración.
 
-## Contributing
+## Estructura principal
+- `app/Http/Controllers/`: controladores HTTP.
+- `app/Http/Requests/`: validación de entradas.
+- `app/Models/`: modelos Eloquent.
+- `database/migrations/`: esquema y procedimientos almacenados.
+- `database/seeders/`: datos de demostración.
+- `resources/views/`: vistas Blade.
+- `public/css/memento.css`: identidad visual y temas.
+- `public/js/memento.js`: núcleo JavaScript compartido.
+- `public/js/`: módulos de las pantallas.
+- `routes/web.php`: rutas web y endpoints JSON.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Comandos útiles
+```powershell
+php artisan route:list
+php artisan migrate:status
+php artisan optimize:clear
+php artisan test
+vendor/bin/pint --test
+```
 
-## Code of Conduct
+## Lista previa a presentación
+- [ ] Crear la base `memento` en phpMyAdmin.
+- [ ] Configurar `.env` y generar APP_KEY.
+- [ ] Ejecutar migraciones y seeder local.
+- [ ] Probar login por correo y la cuenta demo.
+- [ ] Configurar OAuth y verificar el callback de Google, si se presentará esa función.
+- [ ] Verificar recuperación de contraseña; en modo log consultar `storage/logs/laravel.log`.
+- [ ] Recorrer Mi día, Calendario, Tareas y Perfil/Ajustes en escritorio y móvil.
+- [ ] Comprobar los tres temas y el cierre de sesión.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Seguridad
+- Usa `APP_DEBUG=false` en producción y una APP_KEY única.
+- No subas `.env`, contraseñas, secretos OAuth, credenciales de correo ni respaldos.
+- Usa HTTPS en cualquier despliegue público.
+- No ejecutes datos demo en producción.
+- Realiza un respaldo MySQL antes de actualizar.
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Estado de verificación
+Los cambios del repositorio deben ejecutarse en el entorno destino con las versiones reales de PHP, Composer y MySQL/MariaDB. No se debe afirmar que hubo una mejora de rendimiento medida ni una suite aprobada hasta ejecutar las pruebas y mediciones correspondientes.

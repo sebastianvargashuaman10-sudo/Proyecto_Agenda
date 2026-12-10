@@ -1,5 +1,5 @@
 /* =====================================================================
-   ritmo.js · núcleo compartido por todas las páginas
+   memento.js · núcleo compartido por todas las páginas
    ---------------------------------------------------------------------
    Contiene lo que usan varias pantallas:
      1. Avisos (Simple Notify) y peticiones al servidor (fetch)
@@ -7,14 +7,14 @@
      3. Cómo se dibuja una fila de la agenda
      4. Ventana para crear / editar (modal) y botones de editar, eliminar, completar
      5. Campana de avisos y notificaciones del navegador
-   Todo se expone en window.Ritmo para que lo usen hoy.js, calendario.js, etc.
+   Todo se expone en window.Memento para que lo usen hoy.js, calendario.js, etc.
    Ojo con las fechas: se guardan "tal cual" (hora de pared) en formato
    "2026-12-05T14:30", que JavaScript interpreta como hora local.
    ===================================================================== */
 (() => {
   'use strict';
 
-  const cfg = window.RITMO; // datos que Laravel dejó en la página (layouts/app.blade.php)
+  const cfg = window.Memento; // datos que Laravel dejó en la página (layouts/app.blade.php)
 
   /* ---------- 1. Avisos (Simple Notify) y peticiones ---------- */
   // Región invisible para lectores de pantalla: repite cada aviso en voz alta
@@ -65,7 +65,7 @@
     return notifyListo;
   }
 
-  // Un solo lugar donde se crean los avisos. Colores y tamaño: sección "Simple Notify" de ritmo.css.
+  // Un solo lugar donde se crean los avisos. Colores y tamaño: sección "Simple Notify" de memento.css.
   // Regla de oro: mostrar un aviso JAMÁS debe romper lo que la persona estaba haciendo.
   function mostrarAviso(estado, titulo, texto = '') {
     regionAviso.textContent = texto ? `${titulo}. ${texto}` : titulo;
@@ -116,7 +116,7 @@
         reverseButtons: true,
         focusCancel: true,
         buttonsStyling: false,
-        customClass: { confirmButton: 'btn btn-danger', cancelButton: 'btn btn-outline-ritmo' },
+        customClass: { confirmButton: 'btn btn-danger', cancelButton: 'btn btn-outline-memento' },
       });
       return respuesta.isConfirmed;
     }
@@ -239,8 +239,8 @@
       <div class="vacio">
         <span class="vacio-icono"><i class="fa-regular fa-sun"></i></span>
         <p class="fw-medium mb-1">${esc(titulo)}</p>
-        <p class="small text-muted-ritmo mb-3">${esc(texto)}</p>
-        <button type="button" class="btn btn-outline-ritmo" data-accion="${accion}">
+        <p class="small text-muted-memento mb-3">${esc(texto)}</p>
+        <button type="button" class="btn btn-outline-memento" data-accion="${accion}">
           <i class="fa-solid fa-plus"></i> Agregar ${tipo === 'evento' ? 'evento' : 'tarea'}
         </button>
       </div>`;
@@ -266,7 +266,7 @@
   }
 
   // Las páginas escuchan este evento para volver a pintarse
-  const avisarCambio = () => document.dispatchEvent(new CustomEvent('ritmo:cambio'));
+  const avisarCambio = () => document.dispatchEvent(new CustomEvent('memento:cambio'));
 
   /* ---------- 4. Modal de tarea / evento ---------- */
   const modalEl = document.getElementById('modal-item');
@@ -285,9 +285,9 @@
 
   // Horario sugerido para un evento nuevo: el día elegido en el calendario (9:00) o la próxima hora en punto
   function horarioPorDefecto() {
-    const inicio = new Date();
-    if (window.Ritmo.diaSeleccionado) {
-      const dia = fechaDesdeClave(window.Ritmo.diaSeleccionado);
+    const inicio = new Date(ahoraInput());
+    if (window.Memento.diaSeleccionado) {
+      const dia = fechaDesdeClave(window.Memento.diaSeleccionado);
       inicio.setFullYear(dia.getFullYear(), dia.getMonth(), dia.getDate());
       inicio.setHours(9, 0, 0, 0);
     } else {
@@ -475,7 +475,7 @@
       ? proximos.slice(0, 5).map((item) => `
           <div class="campana-item">
             <p class="small fw-medium mb-1">${esc(item.titulo)}</p>
-            <p class="small text-muted-ritmo mb-0">${esc(fechaCorta(item.recordatorio_en))} · ${esc(hora(item.recordatorio_en))}</p>
+            <p class="small text-muted-memento mb-0">${esc(fechaCorta(item.recordatorio_en))} · ${esc(hora(item.recordatorio_en))}</p>
           </div>`).join('')
       : '<p class="campana-vacio">No tienes avisos próximos.</p>';
   }
@@ -486,7 +486,7 @@
 
     const ahora = ahoraInput();
     let avisados = [];
-    try { avisados = JSON.parse(localStorage.getItem('ritmo:avisados') || '[]'); } catch { avisados = []; }
+    try { avisados = JSON.parse(localStorage.getItem('memento:avisados') || '[]'); } catch { avisados = []; }
 
     recordatorios.forEach((item) => {
       const clave = `${item.id}@${item.recordatorio_en}`;
@@ -496,7 +496,7 @@
       }
     });
 
-    try { localStorage.setItem('ritmo:avisados', JSON.stringify(avisados.slice(-200))); } catch { /* modo privado: se ignora */ }
+    try { localStorage.setItem('memento:avisados', JSON.stringify(avisados.slice(-200))); } catch { /* modo privado: se ignora */ }
   }
 
   async function cargarRecordatorios() {
@@ -508,7 +508,7 @@
   }
 
   campo('campana-cerrar').addEventListener('click', () => bootstrap.Dropdown.getOrCreateInstance(campo('campana-boton')).hide());
-  document.addEventListener('ritmo:cambio', cargarRecordatorios);
+  document.addEventListener('memento:cambio', cargarRecordatorios);
   setInterval(revisarAvisos, 30 * 1000);
   setInterval(cargarRecordatorios, 2 * 60 * 1000);
   cargarRecordatorios();
@@ -522,7 +522,7 @@
     html.dataset.bsTheme = tema === 'dark' ? 'dark' : 'light';
   }
 
-  window.Ritmo = {
+  window.Memento = {
     cfg, api, avisar, esc, cache, recordar,
     claveFecha, fechaDesdeClave, hoyClave, ahoraInput, hora, fechaCorta, fechaLarga,
     filaHtml, vacioHtml, botonesFila, casillaTarea, etiquetaPrioridad,
