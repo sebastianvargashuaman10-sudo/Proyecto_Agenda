@@ -8,6 +8,7 @@ use App\Http\Requests\AgendaItemRequest;
 use App\Http\Requests\AgendaRangoRequest;
 use App\Http\Requests\CompletarTareaRequest;
 use App\Models\AgendaItem;
+use App\Support\ApiResponse;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -75,14 +76,16 @@ class AgendaController extends Controller
             ->map(fn (AgendaItem $item) => AgendaItem::paraJson($item->getAttributes()))
             ->all();
 
-        return response()->json([
-            'total_hoy'            => (int) $resumen->total_hoy,
-            'proximo_titulo'       => $resumen->proximo_titulo,
+        $data = [
+            'total_hoy' => (int) $resumen->total_hoy,
+            'proximo_titulo' => $resumen->proximo_titulo,
             'proximo_recordatorio' => AgendaItem::fechaJson($resumen->proximo_recordatorio),
-            'hoy'                  => $this->lista($deHoy),
-            'tareas'               => $tareas,
-            'contadores'           => $this->contadores($usuario->id),
-        ]);
+            'hoy' => $this->lista($deHoy),
+            'tareas' => $tareas,
+            'contadores' => $this->contadores($usuario->id),
+        ];
+
+        return ApiResponse::success('Resumen cargado', 'Los datos de tu día están actualizados.', $data, 200, $data);
     }
 
     /** GET /api/agenda?desde=2026-12-01&hasta=2026-12-31: elementos de un rango (calendario). */
@@ -90,20 +93,19 @@ class AgendaController extends Controller
     {
         $datos = $request->validated();
 
-
         $desde = Carbon::createFromFormat('Y-m-d', $datos['desde'])->startOfDay();
         $hasta = Carbon::createFromFormat('Y-m-d', $datos['hasta'])->startOfDay()->addDay(); // el fin es exclusivo
 
         // Protección: no permitir rangos enormes
         abort_if($desde->diffInDays($hasta) > 62, 422, 'El rango de fechas es demasiado grande.');
 
-        $filas = DB::select('CALL sp_agenda_rango(?, ?, ?)', [
+        $data = ['items' => $this->lista(DB::select('CALL sp_agenda_rango(?, ?, ?)', [
             $request->user()->id,
             $desde->format(self::FORMATO_BD),
             $hasta->format(self::FORMATO_BD),
-        ]);
+        ]))];
 
-        return response()->json(['items' => $this->lista($filas)]);
+        return ApiResponse::success('Calendario cargado', 'Se cargaron los elementos del rango solicitado.', $data, 200, $data);
     }
 
     /** GET /api/tareas: todas las tareas (alimenta la tabla DataTable). */
@@ -119,10 +121,12 @@ class AgendaController extends Controller
             ->map(fn (AgendaItem $item) => AgendaItem::paraJson($item->getAttributes()))
             ->all();
 
-        return response()->json([
-            'data'       => $items,
+        $data = [
+            'items' => $items,
             'contadores' => $this->contadores($request->user()->id),
-        ]);
+        ];
+
+        return ApiResponse::success('Tareas cargadas', 'Se cargó tu lista de tareas.', $data, 200, $data);
     }
 
     /** GET /api/recordatorios: avisos de los últimos 10 minutos y las próximas 24 horas. */
@@ -136,10 +140,12 @@ class AgendaController extends Controller
             $ahora->copy()->addDay()->format(self::FORMATO_BD),
         ]);
 
-        return response()->json([
+        $data = [
             'ahora' => $ahora->format('Y-m-d\TH:i:s'),
             'items' => $this->lista($filas),
-        ]);
+        ];
+
+        return ApiResponse::success('Recordatorios cargados', 'Se consultaron tus próximos recordatorios.', $data, 200, $data);
     }
 
     /** POST /api/agenda */
@@ -147,11 +153,13 @@ class AgendaController extends Controller
     {
         $item = $request->user()->agendaItems()->create($request->datos())->refresh();
 
-        return response()->json([
-            'mensaje'    => $item->tipo === 'evento' ? 'Evento agregado a tu agenda.' : 'Tarea agregada a tu agenda.',
-            'item'       => AgendaItem::paraJson($item->getAttributes()),
+        $mensaje = $item->tipo === 'evento' ? 'Evento agregado a tu agenda.' : 'Tarea agregada a tu agenda.';
+        $data = [
+            'item' => AgendaItem::paraJson($item->getAttributes()),
             'contadores' => $this->contadores($request->user()->id),
-        ], 201);
+        ];
+
+        return ApiResponse::success('Elemento creado', $mensaje, $data, 201, ['mensaje' => $mensaje] + $data);
     }
 
     /** PUT /api/agenda/{id} */
@@ -161,28 +169,26 @@ class AgendaController extends Controller
         $item->update($request->datos());
         $item->refresh();
 
-        return response()->json([
-            'mensaje'    => 'Cambios guardados.',
-            'item'       => AgendaItem::paraJson($item->getAttributes()),
+        $data = [
+            'item' => AgendaItem::paraJson($item->getAttributes()),
             'contadores' => $this->contadores($request->user()->id),
-        ]);
+        ];
+
+        return ApiResponse::success('Elemento actualizado', 'Cambios guardados.', $data, 200, ['mensaje' => 'Cambios guardados.'] + $data);
     }
 
     /** DELETE /api/agenda/{id} */
     public function destroy(Request $request, int $id): JsonResponse
     {
         $request->user()->agendaItems()->findOrFail($id)->delete();
+        $data = ['contadores' => $this->contadores($request->user()->id)];
 
-        return response()->json([
-            'mensaje'    => 'Elemento eliminado.',
-            'contadores' => $this->contadores($request->user()->id),
-        ]);
+        return ApiResponse::success('Elemento eliminado', 'Elemento eliminado.', $data, 200, ['mensaje' => 'Elemento eliminado.'] + $data);
     }
 
     /** PATCH /api/agenda/{id}/completar  (cuerpo: {"completado": true}) */
     public function completar(CompletarTareaRequest $request, int $id): JsonResponse
     {
-
         // findOrFail confirma que la tarea existe y es del usuario (si no, 404)
         $item = $request->user()->agendaItems()->where('tipo', 'tarea')->findOrFail($id);
 
@@ -195,9 +201,11 @@ class AgendaController extends Controller
 
         $item->refresh();
 
-        return response()->json([
-            'item'       => AgendaItem::paraJson($item->getAttributes()),
+        $data = [
+            'item' => AgendaItem::paraJson($item->getAttributes()),
             'contadores' => $this->contadores($request->user()->id),
-        ]);
+        ];
+
+        return ApiResponse::success('Tarea actualizada', 'Se actualizó el estado de la tarea.', $data, 200, $data);
     }
 }

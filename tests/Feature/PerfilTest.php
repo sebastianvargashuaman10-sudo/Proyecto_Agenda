@@ -22,6 +22,8 @@ class PerfilTest extends TestCase
                 'timezone' => 'America/Bogota',
             ])
             ->assertOk()
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('data.nombre', 'María Prueba')
             ->assertJsonPath('nombre', 'María Prueba');
 
         $this->assertDatabaseHas('users', [

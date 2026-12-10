@@ -81,10 +81,11 @@
   async function cargar() {
     try {
       const respuesta = await api(cfg.rutas.tareas);
-      recordar(respuesta.data);
-      actualizarContadores(respuesta.contadores);
-      pintarResumen(respuesta.data);
-      tabla.clear().rows.add(respuesta.data).draw(false); // draw(false) = se queda en la misma página
+      const items = respuesta.data.items;
+      recordar(items);
+      actualizarContadores(respuesta.data.contadores);
+      pintarResumen(items);
+      tabla.clear().rows.add(items).draw(false); // draw(false) = se queda en la misma página
     } catch (error) {
       avisar.error(error.message);
     }
