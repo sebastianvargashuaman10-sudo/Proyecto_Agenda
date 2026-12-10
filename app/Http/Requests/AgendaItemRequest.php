@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Requests;
 
 use Carbon\Carbon;
@@ -25,8 +27,8 @@ class AgendaItemRequest extends FormRequest
             'tipo'            => ['required', Rule::in(['tarea', 'evento'])],
             'titulo'          => ['required', 'string', 'max:150'],
             'descripcion'     => ['nullable', 'string', 'max:2000'],
-            'categoria'       => ['required', Rule::in(array_keys(config('ritmo.categorias')))],
-            'prioridad'       => ['required', Rule::in(array_keys(config('ritmo.prioridades')))],
+            'categoria'       => ['required', Rule::in(array_keys(config('memento.categorias')))],
+            'prioridad'       => ['required', Rule::in(array_keys(config('memento.prioridades')))],
             'inicia_en'       => [$esEvento ? 'required' : 'nullable', 'date'],
             'termina_en'      => $esEvento ? ['nullable', 'date', 'after_or_equal:inicia_en'] : ['nullable', 'date'],
             'vence_en'        => ['nullable', 'date'],
