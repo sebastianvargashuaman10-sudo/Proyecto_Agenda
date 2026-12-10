@@ -1,8 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AgendaItemRequest;
+use App\Http\Requests\AgendaRangoRequest;
+use App\Http\Requests\CompletarTareaRequest;
 use App\Models\AgendaItem;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -82,12 +86,10 @@ class AgendaController extends Controller
     }
 
     /** GET /api/agenda?desde=2026-12-01&hasta=2026-12-31: elementos de un rango (calendario). */
-    public function index(Request $request): JsonResponse
+    public function index(AgendaRangoRequest $request): JsonResponse
     {
-        $datos = $request->validate([
-            'desde' => ['required', 'date_format:Y-m-d'],
-            'hasta' => ['required', 'date_format:Y-m-d', 'after_or_equal:desde'],
-        ]);
+        $datos = $request->validated();
+
 
         $desde = Carbon::createFromFormat('Y-m-d', $datos['desde'])->startOfDay();
         $hasta = Carbon::createFromFormat('Y-m-d', $datos['hasta'])->startOfDay()->addDay(); // el fin es exclusivo
@@ -178,9 +180,8 @@ class AgendaController extends Controller
     }
 
     /** PATCH /api/agenda/{id}/completar  (cuerpo: {"completado": true}) */
-    public function completar(Request $request, int $id): JsonResponse
+    public function completar(CompletarTareaRequest $request, int $id): JsonResponse
     {
-        $request->validate(['completado' => ['required', 'boolean']]);
 
         // findOrFail confirma que la tarea existe y es del usuario (si no, 404)
         $item = $request->user()->agendaItems()->where('tipo', 'tarea')->findOrFail($id);
