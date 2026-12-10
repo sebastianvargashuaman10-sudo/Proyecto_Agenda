@@ -17,7 +17,7 @@
 
 <div class="menu-cabecera">
     <span class="marca-icono"><i class="fa-solid fa-calendar-days"></i></span>
-    <span class="marca-nombre">Ritmo</span>
+    <span class="marca-nombre">Memento</span>
     @if ($esMovil)
         <button type="button" class="btn btn-ghost-claro ms-auto" data-bs-dismiss="offcanvas" aria-label="Cerrar menú">
             <i class="fa-solid fa-xmark"></i>

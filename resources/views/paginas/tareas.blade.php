@@ -10,9 +10,9 @@
 @section('contenido')
     <div class="encabezado-pagina">
         <div>
-            <p class="text-muted-ritmo mb-1">Una cosa a la vez</p>
+            <p class="text-muted-memento mb-1">Una cosa a la vez</p>
             <h2 class="titulo-grande">Mis tareas</h2>
-            <p class="text-muted-ritmo mt-2 mb-0" id="tareas-resumen">&nbsp;</p>
+            <p class="text-muted-memento mt-2 mb-0" id="tareas-resumen">&nbsp;</p>
         </div>
         <button type="button" class="btn btn-primary" data-accion="nueva-tarea"><i class="fa-solid fa-plus"></i> Nueva tarea</button>
     </div>
@@ -51,6 +51,6 @@
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
     <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js"></script>
-    <script>window.RITMO.buscarInicial = @json($buscar);</script>
+    <script>window.MEMENTO.buscarInicial = @json($buscar);</script>
     <script src="{{ asset('js/tareas.js') }}"></script>
 @endpush

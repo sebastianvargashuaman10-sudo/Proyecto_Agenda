@@ -1,11 +1,11 @@
-{{-- Ventana para crear o editar una tarea / evento. La controla public/js/ritmo.js --}}
+{{-- Ventana para crear o editar una tarea / evento. La controla public/js/memento.js --}}
 <div class="modal fade" id="modal-item" tabindex="-1" aria-labelledby="modal-item-titulo" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <form class="modal-content" id="form-item" novalidate>
             <div class="modal-header">
                 <div>
                     <h2 class="modal-title fs-5" id="modal-item-titulo">Nueva tarea</h2>
-                    <p class="mb-0 small text-muted-ritmo">Guarda lo importante en tu agenda.</p>
+                    <p class="mb-0 small text-muted-memento">Guarda lo importante en tu agenda.</p>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
@@ -16,9 +16,9 @@
                 {{-- Selector Tarea / Evento --}}
                 <div class="btn-group" role="group" aria-label="Tipo de elemento">
                     <input type="radio" class="btn-check" name="tipo" id="tipo-tarea" value="tarea" checked>
-                    <label class="btn btn-outline-ritmo" for="tipo-tarea">Tarea</label>
+                    <label class="btn btn-outline-memento" for="tipo-tarea">Tarea</label>
                     <input type="radio" class="btn-check" name="tipo" id="tipo-evento" value="evento">
-                    <label class="btn btn-outline-ritmo" for="tipo-evento">Evento</label>
+                    <label class="btn btn-outline-memento" for="tipo-evento">Evento</label>
                 </div>
 
                 <div>
@@ -35,7 +35,7 @@
                     <div class="col-sm-6">
                         <label for="item-categoria" class="form-label">Categoría</label>
                         <select class="form-select" id="item-categoria">
-                            @foreach (config('ritmo.categorias') as $valor => $texto)
+                            @foreach (config('memento.categorias') as $valor => $texto)
                                 <option value="{{ $valor }}">{{ $texto }}</option>
                             @endforeach
                         </select>
@@ -43,7 +43,7 @@
                     <div class="col-sm-6">
                         <label for="item-prioridad" class="form-label">Prioridad</label>
                         <select class="form-select" id="item-prioridad">
-                            @foreach (config('ritmo.prioridades') as $valor => $texto)
+                            @foreach (config('memento.prioridades') as $valor => $texto)
                                 <option value="{{ $valor }}" @selected($valor === 'normal')>{{ $texto }}</option>
                             @endforeach
                         </select>
@@ -64,18 +64,18 @@
 
                 {{-- Campo que solo aplica a tareas --}}
                 <div id="campos-tarea">
-                    <label for="item-vence" class="form-label">Fecha límite <span class="text-muted-ritmo fw-normal">(opcional)</span></label>
+                    <label for="item-vence" class="form-label">Fecha límite <span class="text-muted-memento fw-normal">(opcional)</span></label>
                     <input type="datetime-local" class="form-control" id="item-vence">
                 </div>
 
                 <div>
-                    <label for="item-recordatorio" class="form-label">Recordatorio <span class="text-muted-ritmo fw-normal">(opcional)</span></label>
+                    <label for="item-recordatorio" class="form-label">Recordatorio <span class="text-muted-memento fw-normal">(opcional)</span></label>
                     <input type="datetime-local" class="form-control" id="item-recordatorio">
                 </div>
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="btn btn-outline-ritmo" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-outline-memento" data-bs-dismiss="modal">Cancelar</button>
                 <button type="submit" class="btn btn-primary" id="item-guardar">Agregar a mi agenda</button>
             </div>
         </form>

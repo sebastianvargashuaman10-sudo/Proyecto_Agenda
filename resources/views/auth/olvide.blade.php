@@ -17,12 +17,12 @@
             </div>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-lg-ritmo">
+        <button type="submit" class="btn btn-primary btn-lg-memento">
             Enviar enlace <i class="fa-solid fa-arrow-right ms-auto"></i>
         </button>
     </form>
 
-    <p class="text-center text-muted-ritmo mt-4 mb-0">
+    <p class="text-center text-muted-memento mt-4 mb-0">
         ¿Recordaste tu contraseña? <a href="{{ route('login') }}">Volver al acceso</a>
     </p>
 @endsection

@@ -1,5 +1,5 @@
 /* =====================================================================
-   RITMO · estilos propios (se cargan DESPUÉS de Bootstrap)
+   MEMENTO · estilos propios (se cargan DESPUÉS de Bootstrap)
    Índice:
      1. Temas (variables de color)      6. Barra superior y campana
      2. Ajustes sobre Bootstrap         7. Páginas: paneles, filas, calendario
@@ -108,7 +108,7 @@ a:hover { color: color-mix(in oklab, var(--primary) 80%, var(--foreground)); }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .menu-lateral :focus-visible { outline-color: var(--sidebar-ring); }
 
-.text-muted-ritmo { color: var(--muted-foreground) !important; }
+.text-muted-memento { color: var(--muted-foreground) !important; }
 .etiqueta-seccion {
     font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em;
     text-transform: uppercase; color: var(--muted-foreground); margin-bottom: 0.25rem;
@@ -157,7 +157,7 @@ a:hover { color: color-mix(in oklab, var(--primary) 80%, var(--foreground)); }
     --bs-btn-disabled-color: var(--destructive-foreground); --bs-btn-disabled-bg: var(--destructive); --bs-btn-disabled-border-color: var(--destructive);
 }
 /* Con contorno: el botón "normal" de la interfaz */
-.btn-outline-ritmo {
+.btn-outline-memento {
     --bs-btn-color: var(--foreground); --bs-btn-bg: var(--card); --bs-btn-border-color: var(--input);
     --bs-btn-hover-color: var(--foreground); --bs-btn-hover-bg: var(--muted); --bs-btn-hover-border-color: var(--input);
     --bs-btn-active-color: var(--foreground); --bs-btn-active-bg: var(--muted); --bs-btn-active-border-color: var(--input);
@@ -175,13 +175,13 @@ a:hover { color: color-mix(in oklab, var(--primary) 80%, var(--foreground)); }
     --bs-btn-active-color: var(--sidebar-foreground); --bs-btn-active-bg: color-mix(in oklab, var(--sidebar-foreground) 20%, transparent); --bs-btn-active-border-color: transparent;
 }
 /* Estado seleccionado (filtros, tipo, tema): amarillo con texto oscuro */
-.btn-outline-ritmo[aria-pressed="true"], .btn-check:checked + .btn-outline-ritmo,
+.btn-outline-memento[aria-pressed="true"], .btn-check:checked + .btn-outline-memento,
 .grupo-segmentado .btn[aria-pressed="true"], .opcion-tema[aria-pressed="true"] {
     background: var(--secondary); border-color: var(--secondary); color: var(--secondary-foreground);
 }
 .btn-icono { width: 2.5rem; height: 2.5rem; padding: 0; }
 .btn-icono.btn-sm { width: 2rem; height: 2rem; }
-.btn-lg-ritmo { height: 2.75rem; width: 100%; padding-inline: 1rem; }
+.btn-lg-memento { height: 2.75rem; width: 100%; padding-inline: 1rem; }
 .btn-google {
     height: 2.75rem; background: #fff; border: 1px solid #747775; color: #1f1f1f; font-weight: 500;
 }

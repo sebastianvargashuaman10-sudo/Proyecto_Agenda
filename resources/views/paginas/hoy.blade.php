@@ -6,11 +6,11 @@
 @section('contenido')
     <div class="encabezado-pagina">
         <div>
-            <p class="text-muted-ritmo mb-1">Hola, {{ $primerNombre }}</p>
+            <p class="text-muted-memento mb-1">Hola, {{ $primerNombre }}</p>
             <h2 class="titulo-grande">Tu día, claro y tranquilo.</h2>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="btn btn-outline-ritmo" data-accion="nueva-tarea"><i class="fa-solid fa-plus"></i> Nueva tarea</button>
+            <button type="button" class="btn btn-outline-memento" data-accion="nueva-tarea"><i class="fa-solid fa-plus"></i> Nueva tarea</button>
             <button type="button" class="btn btn-primary" data-accion="nuevo-evento"><i class="fa-solid fa-calendar-plus"></i> Nuevo evento</button>
         </div>
     </div>
@@ -21,14 +21,14 @@
             <div class="estadistica">
                 <p class="etiqueta-seccion">En tu agenda hoy</p>
                 <p class="estadistica-numero" id="stat-hoy">--</p>
-                <p class="small text-muted-ritmo mb-0">eventos y tareas</p>
+                <p class="small text-muted-memento mb-0">eventos y tareas</p>
             </div>
         </div>
         <div class="col-sm-4">
             <div class="estadistica">
                 <p class="etiqueta-seccion">Pendientes</p>
                 <p class="estadistica-numero" id="stat-pendientes">--</p>
-                <p class="small text-muted-ritmo mb-0">tareas por completar</p>
+                <p class="small text-muted-memento mb-0">tareas por completar</p>
             </div>
         </div>
         <div class="col-sm-4">
@@ -47,12 +47,12 @@
                 <div class="panel-cabecera">
                     <div>
                         <h3 class="h6 fw-semibold mb-1">Hoy</h3>
-                        <p class="small text-muted-ritmo mb-0">Tu agenda en orden</p>
+                        <p class="small text-muted-memento mb-0">Tu agenda en orden</p>
                     </div>
                     <a href="{{ route('calendario') }}" class="btn btn-ghost">Ver calendario <i class="fa-solid fa-chevron-right"></i></a>
                 </div>
                 <div class="panel-cuerpo" id="lista-hoy">
-                    <p class="text-center text-muted-ritmo py-5 mb-0">Cargando tu agenda…</p>
+                    <p class="text-center text-muted-memento py-5 mb-0">Cargando tu agenda…</p>
                 </div>
             </section>
         </div>
@@ -69,7 +69,7 @@
                     </a>
                 </div>
                 <div id="lista-tareas" class="mt-2"></div>
-                <button type="button" class="btn btn-outline-ritmo w-100 mt-3" data-accion="nueva-tarea">
+                <button type="button" class="btn btn-outline-memento w-100 mt-3" data-accion="nueva-tarea">
                     <i class="fa-solid fa-plus"></i> Agregar tarea
                 </button>
             </section>

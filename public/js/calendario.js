@@ -1,7 +1,7 @@
 /* calendario.js · calendario de día / semana / mes dibujado con JavaScript nativo */
 (() => {
   'use strict';
-  const { api, cfg, esc, avisar, recordar, filaHtml, claveFecha, fechaDesdeClave, hoyClave, fechaLarga } = window.Ritmo;
+  const { api, cfg, esc, avisar, recordar, filaHtml, claveFecha, fechaDesdeClave, hoyClave, fechaLarga } = window.MEMENTO;
 
   const mayuscula = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1); // "diciembre de 2026" -> "Diciembre de 2026"
   const NOMBRES_DIA = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
@@ -102,8 +102,8 @@
     tituloDia.textContent = mayuscula(fechaLarga(seleccionado));
     listaDia.innerHTML = lista.length
       ? lista.map((item) => filaHtml(item)).join('')
-      : '<p class="small text-muted-ritmo py-4 mb-0">No hay elementos para este día.</p>';
-    window.Ritmo.diaSeleccionado = claveFecha(seleccionado); // el modal lo usa como fecha sugerida
+      : '<p class="small text-muted-memento py-4 mb-0">No hay elementos para este día.</p>';
+    window.MEMENTO.diaSeleccionado = claveFecha(seleccionado); // el modal lo usa como fecha sugerida
   }
 
   // Cambiar de periodo con las flechas
@@ -141,6 +141,6 @@
     else pintar();
   });
 
-  document.addEventListener('ritmo:cambio', cargar);
+  document.addEventListener('memento:cambio', cargar);
   cargar();
 })();

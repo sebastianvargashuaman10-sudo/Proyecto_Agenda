@@ -46,6 +46,8 @@ class AgendaTest extends TestCase
 
         $this->actingAs($usuario)->postJson('/api/agenda', $this->tarea())
             ->assertCreated()
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('data.item.titulo', 'Comprar pan')
             ->assertJsonPath('item.titulo', 'Comprar pan')
             ->assertJsonPath('item.vence_en', '2026-12-10T18:00')
             ->assertJsonPath('contadores.pendientes', 1);

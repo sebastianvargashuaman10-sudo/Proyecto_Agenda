@@ -1,7 +1,7 @@
 /* tareas.js · tabla de tareas con DataTables (jQuery solo lo pide esta librería) */
 (() => {
   'use strict';
-  const { api, cfg, esc, recordar, avisar, actualizarContadores, fechaCorta, hora, botonesFila, casillaTarea, etiquetaPrioridad } = window.Ritmo;
+  const { api, cfg, esc, recordar, avisar, actualizarContadores, fechaCorta, hora, botonesFila, casillaTarea, etiquetaPrioridad } = window.MEMENTO;
 
   let filtro = 'all'; // 'all' | 'open' | 'done'
 
@@ -46,14 +46,14 @@
         data: 'prioridad', className: 'd-none d-sm-table-cell',
         render: (dato, tipo) => {
           if (tipo === 'sort') return ORDEN_PRIORIDAD[dato];
-          return tipo === 'display' ? etiquetaPrioridad(dato) || '<span class="text-muted-ritmo small">Normal</span>' : dato;
+          return tipo === 'display' ? etiquetaPrioridad(dato) || '<span class="text-muted-memento small">Normal</span>' : dato;
         },
       },
       { // Fecha límite
         data: 'vence_en', className: 'd-none d-sm-table-cell',
         render: (dato, tipo) => {
           if (tipo === 'sort') return dato || '9999';
-          return tipo === 'display' ? (dato ? `${esc(fechaCorta(dato))} · ${esc(hora(dato))}` : '<span class="text-muted-ritmo">Sin fecha</span>') : dato || '';
+          return tipo === 'display' ? (dato ? `${esc(fechaCorta(dato))} · ${esc(hora(dato))}` : '<span class="text-muted-memento">Sin fecha</span>') : dato || '';
         },
       },
       { // Editar / eliminar
@@ -81,10 +81,11 @@
   async function cargar() {
     try {
       const respuesta = await api(cfg.rutas.tareas);
-      recordar(respuesta.data);
-      actualizarContadores(respuesta.contadores);
-      pintarResumen(respuesta.data);
-      tabla.clear().rows.add(respuesta.data).draw(false); // draw(false) = se queda en la misma página
+      const items = respuesta.data.items;
+      recordar(items);
+      actualizarContadores(respuesta.data.contadores);
+      pintarResumen(items);
+      tabla.clear().rows.add(items).draw(false); // draw(false) = se queda en la misma página
     } catch (error) {
       avisar.error(error.message);
     }
@@ -109,6 +110,6 @@
   document.getElementById('form-buscar').addEventListener('submit', (evento) => evento.preventDefault());
   if (cfg.buscarInicial) buscar(cfg.buscarInicial);
 
-  document.addEventListener('ritmo:cambio', cargar);
+  document.addEventListener('memento:cambio', cargar);
   cargar();
 })();

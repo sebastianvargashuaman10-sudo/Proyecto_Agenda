@@ -1,47 +1,40 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PerfilActualizarRequest;
+use App\Http\Requests\PerfilAvisosRequest;
+use App\Http\Requests\PerfilTemaRequest;
+use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 /** Preferencias de la cuenta: nombre, zona horaria, tema y avisos. */
 class PerfilController extends Controller
 {
-    public function actualizar(Request $request): JsonResponse
+    public function actualizar(PerfilActualizarRequest $request): JsonResponse
     {
-        $datos = $request->validate([
-            'name'     => ['required', 'string', 'max:80'],
-            'timezone' => ['required', Rule::in(array_keys(config('ritmo.zonas_horarias')))],
-        ], [
-            'name.required' => 'Escribe tu nombre visible.',
-        ]);
-
+        $datos = $request->validated();
         $request->user()->update($datos);
 
-        return response()->json(['mensaje' => 'Perfil guardado.', 'nombre' => $datos['name']]);
+        return ApiResponse::success('Perfil actualizado', 'Perfil guardado.', ['nombre' => $datos['name']], 200, ['mensaje' => 'Perfil guardado.', 'nombre' => $datos['name']]);
     }
 
-    public function tema(Request $request): JsonResponse
+    public function tema(PerfilTemaRequest $request): JsonResponse
     {
-        $datos = $request->validate([
-            'theme' => ['required', Rule::in(array_keys(config('ritmo.temas')))],
-        ]);
+        $request->user()->update($request->validated());
 
-        $request->user()->update($datos);
-
-        return response()->json(['mensaje' => 'Tema actualizado.']);
+        return ApiResponse::success('Tema actualizado', 'Tema actualizado.', [], 200, ['mensaje' => 'Tema actualizado.']);
     }
 
-    public function avisos(Request $request): JsonResponse
+    public function avisos(PerfilAvisosRequest $request): JsonResponse
     {
-        $datos = $request->validate(['activo' => ['required', 'boolean']]);
+        $datos = $request->validated();
+        $request->user()->update(['avisos_navegador' => $datos['activo']]);
 
-        $request->user()->update(['avisos_navegador' => $request->boolean('activo')]);
+        $mensaje = $datos['activo'] ? 'Avisos del navegador activados.' : 'Avisos del navegador desactivados.';
 
-        return response()->json([
-            'mensaje' => $datos['activo'] ? 'Avisos del navegador activados.' : 'Avisos del navegador desactivados.',
-        ]);
+        return ApiResponse::success('Preferencia actualizada', $mensaje, [], 200, ['mensaje' => $mensaje]);
     }
 }
